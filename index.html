@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de Promedios</title>
+    <style>
+       
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f5f0;
+            color: #333;
+            text-align: center;
+            padding: 50px;
+        }
+
+        main {
+            background: white;
+            border: 1px solid #4a674a;
+            padding: 20px;
+            width: 300px;
+            margin: 0 auto; /
+        }
+
+        h2 {
+            color: #4a674a;
+        }
+
+        .input-group {
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 80%;
+            padding: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #4a674a;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        #resultado {
+            margin-top: 15px;
+            padding: 10px;
+            font-weight: bold;
+            display: none;
+            border: 1px solid #4a674a;
+        }
+
+        /* Colores de estado simplificados */
+        .excelente { background-color: #d1e7dd; }
+        .bueno { background-color: #e2f3e2; }
+        .regular { background-color: #fff3cd; }
+        .malo { background-color: #f8d7da; }
+    </style>
+</head>
+<body>
+
+    <main>
+        <h2>Notas</h2>
+        
+        <div class="input-group">Nota 1: <input type="number" id="n1"></div>
+        <div class="input-group">Nota 2: <input type="number" id="n2"></div>
+        <div class="input-group">Nota 3: <input type="number" id="n3"></div>
+        <div class="input-group">Nota 4: <input type="number" id="n4"></div>
+        <div class="input-group">Nota 5: <input type="number" id="n5"></div>
+
+        <button onclick="calcular()">Calcular</button>
+
+        <div id="resultado"></div>
+    </main>
+
+    <script>
+        function calcular() {
+            // Obtener las 5 notas
+            let v1 = parseFloat(document.getElementById('n1').value) || 0;
+            let v2 = parseFloat(document.getElementById('n2').value) || 0;
+            let v3 = parseFloat(document.getElementById('n3').value) || 0;
+            let v4 = parseFloat(document.getElementById('n4').value) || 0;
+            let v5 = parseFloat(document.getElementById('n5').value) || 0;
+
+            let promedio = (v1 + v2 + v3 + v4 + v5) / 5;
+            let res = document.getElementById('resultado');
+            let estado = "";
+            let clase = "";
+
+            // Lógica de la tabla
+            if (promedio >= 18) {
+                estado = "Excelente";
+                clase = "excelente";
+            } else if (promedio >= 14) {
+                estado = "Bueno";
+                clase = "bueno";
+            } else if (promedio >= 11) {
+                estado = "Regular";
+                clase = "regular";
+            } else {
+                estado = "Malo";
+                clase = "malo";
+            }
+
+            // resultado final
+            res.style.display = "block";
+            res.className = clase;
+            res.innerHTML = "Promedio: " + promedio.toFixed(2) + "<br>Estado: " + estado;
+        }
+    </script>
+
+</body>
+</html>
